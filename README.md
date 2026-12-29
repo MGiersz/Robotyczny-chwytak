@@ -1,4 +1,35 @@
-# Robotyczny Chwytak
+# Robotyczny chwytak
 
-Projekt "Robotyczny Chwytak" został wykonany w ramach studiów. Zrealizowany przeze mnie robot to robotyczny chwytak zbudowany w wariancie 5 (z wykorzystaniem gotowych podzespołów) przy użyciu platformy Arduino Uno. Robot porusza się za pomocą serwomechanizmu SG-90 w kierunkach lewo/prawo oraz góra/dół. Ruch serwa jest inicjowany przez czujnik odbiciowy podczerwieni (IR), który jest przypisany do określonego kierunku ruchu (lewo/prawo/dół/góra) i wykrywa obecność palca (lub innego obiektu) użytkownika chwytaka. Część chwytająca jest również sterowana przez czujnik IR; w momencie wykrycia obecności palca chwytak otwiera się. Proces tworzenia można zobaczyć w filmie: [Robotyczny Chwytak - Proces Tworzenia](https://www.youtube.com/watch?v=RQqSPHZa0WY&ab_channel=Micha%C5%82Giersz).
-Kod napisany został w języku programowania Arduino w pliku robocik.ino , język ten jest oparty na języku C/C++.
+Chwytak na Arduino Uno sterowany ruchem palców. Projekt wykonany w ramach studiów, z wykorzystaniem gotowych podzespołów.
+
+Film z budowy: [Robotyczny chwytak – proces tworzenia](https://www.youtube.com/watch?v=RQqSPHZa0WY)
+
+## Jak to działa
+
+Chwytakiem steruje pięć czujników podczerwieni (IR). Gdy czujnik wykryje palec, odpowiedni serwomechanizm obraca się o jeden stopień co 10 ms, aż do ustawionej granicy.
+
+- Cztery czujniki odpowiadają za ruch w lewo, w prawo, w górę i w dół.
+- Piąty otwiera chwytak. Po zabraniu palca chwytak sam się zamyka.
+
+## Podzespoły
+
+- Arduino Uno
+- 3 serwomechanizmy SG-90
+- 5 odbiciowych czujników IR
+
+## Podłączenie
+
+| Pin | Element |
+|---|---|
+| 2 | czujnik: prawo |
+| 3 | czujnik: lewo |
+| 4 | czujnik: góra |
+| 5 | czujnik: dół |
+| 6 | czujnik: chwytanie |
+| 9 | serwo: lewo/prawo |
+| 10 | serwo: góra/dół |
+| 11 | serwo: chwytak |
+
+## Uruchomienie
+
+Otwórz `robocik.ino` w Arduino IDE, wybierz płytkę Arduino Uno i wgraj program. Biblioteka `Servo` jest dostępna w Arduino IDE.
